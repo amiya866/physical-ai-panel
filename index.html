@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>物理 AI 主流化验证面板</title>
+<style>
+  :root{
+    --bg:#0d1320; --panel:#151d2e; --panel2:#1b253b; --border:#27344f;
+    --text:#e8eef9; --muted:#95a3bf; --accent:#e7b34c; --cyan:#38bdf8;
+    --red:#f87171; --yellow:#fbbf24; --green:#34d399;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;font-size:14px}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1340px;margin:0 auto;padding:0 20px 60px}
+  header.top{position:sticky;top:0;z-index:50;background:rgba(13,19,32,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .top-in{max-width:1340px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-badge{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#e7b34c,#b57d1e);display:flex;align-items:center;justify-content:center;color:#111827;font-weight:800;font-size:16px}
+  .brand h1{font-size:18px;margin:0;letter-spacing:.5px}
+  .brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+  nav.jumps{display:flex;gap:6px;flex-wrap:wrap}
+  nav.jumps a{color:var(--muted);padding:5px 10px;border-radius:6px;font-size:13px}
+  nav.jumps a:hover{color:var(--text);background:var(--panel2);text-decoration:none}
+  .status-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 14px}
+  .st-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+  .st-box .k{color:var(--muted);font-size:12px}
+  .st-box .v{font-weight:600;font-size:13px;margin-top:2px}
+  .hero{display:grid;grid-template-columns:360px 1fr;gap:20px;background:linear-gradient(135deg,#172238,#121a2b);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .band-pill{padding:4px 14px;border-radius:999px;background:rgba(231,179,76,.14);color:var(--accent);border:1px solid rgba(231,179,76,.35);font-weight:600;font-size:13px;margin-top:-6px}
+  .hero-right h2{margin:0 0 8px;font-size:20px}
+  .hero-right p{color:#c3cde2;margin:6px 0}
+  .mini-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .mb{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+  .mb-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
+  .bar-track{height:8px;background:#0c1220;border-radius:99px;overflow:hidden;position:relative}
+  .bar-fill{height:100%;border-radius:99px;transition:width .4s}
+  .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:32px 0 14px;flex-wrap:wrap;gap:8px}
+  .section-title h2{margin:0;font-size:20px;letter-spacing:.3px}
+  .section-title .sub{color:var(--muted);font-size:13px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative}
+  .ind-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .ind-num{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px}
+  .ind-title{font-size:18px;font-weight:700;margin:2px 0 0}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .badge.red{background:rgba(248,113,113,.14);color:var(--red);border:1px solid rgba(248,113,113,.3)}
+  .badge.yellow{background:rgba(251,191,36,.14);color:var(--yellow);border:1px solid rgba(251,191,36,.3)}
+  .badge.green{background:rgba(52,211,153,.14);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+  .badge.neu{background:rgba(148,163,184,.14);color:var(--muted);border:1px solid var(--border)}
+  .score-row{display:flex;align-items:center;gap:16px;margin:14px 0 12px}
+  .score-num{font-size:38px;font-weight:800;line-height:1}
+  .score-meta{flex:1}
+  .score-meta small{color:var(--muted)}
+  .tick-bar{height:10px;background:#0c1220;border-radius:99px;position:relative;margin-top:6px}
+  .tick-fill{height:100%;border-radius:99px}
+  .tick-mark{position:absolute;top:-4px;width:2px;height:18px;background:#64748b}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+  .kpi{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px}
+  .kpi .v{font-size:20px;font-weight:800;color:var(--text)}
+  .kpi .l{font-size:12px;color:#cbd5e1;margin-top:2px}
+  .kpi .s{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .blk{background:rgba(255,255,255,.025);border-left:3px solid var(--accent);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px;color:#d5deef}
+  .gate{border-left-color:var(--cyan);background:rgba(56,189,248,.05)}
+  details{margin-top:12px}
+  details summary{cursor:pointer;color:#cbd5e1;font-weight:600;font-size:13px;padding:6px 0;user-select:none}
+  details summary:hover{color:var(--cyan)}
+  .ev{border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-top:9px;background:rgba(12,18,32,.45)}
+  .ev-top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .ev-title{font-weight:600;margin:5px 0 4px;font-size:13px}
+  .ev-detail{color:#b8c4da;font-size:12.5px;margin:0}
+  .ev-tags{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .tag{font-size:11px;padding:1px 7px;border-radius:4px;background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+  .tag.neg{color:var(--red);border-color:rgba(248,113,113,.25)}
+  .tag.pos{color:var(--green);border-color:rgba(52,211,153,.25)}
+  .tag.local{color:var(--accent);border-color:rgba(231,179,76,.35)}
+  .signal-line{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--cyan);color:var(--cyan)}
+  .btn.primary{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4);color:var(--cyan)}
+  .btn.gold{background:rgba(231,179,76,.15);border-color:rgba(231,179,76,.4);color:var(--accent)}
+  .btn.sm{padding:3px 9px;font-size:12px}
+  .row-flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .calib-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:10px;background:rgba(231,179,76,.05);display:none}
+  .calc-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+  .slider-row{margin-bottom:13px}
+  .slider-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+  .slider-head b{color:var(--accent);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+  .preset-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .out-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .out-box{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:12px}
+  .out-box .k{font-size:12px;color:var(--muted)}
+  .out-box .v{font-size:24px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+  .out-box .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .cmp-bar{margin:10px 0}
+  .cmp-bar .lbl{display:flex;justify-content:space-between;font-size:12px;color:#cbd5e1;margin-bottom:4px}
+  .formula{font-size:11.5px;color:var(--muted);background:#0d1422;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-top:12px;line-height:1.6}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:1050px;background:var(--panel)}
+  th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+  th{background:var(--panel2);color:#cbd5e1;font-weight:600;position:sticky;top:0;white-space:nowrap}
+  td .co-name{font-weight:700;font-size:13.5px;color:var(--text)}
+  td .co-prod{font-size:11px;color:var(--accent)}
+  tr:last-child td{border-bottom:none}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .chip{padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:12.5px;cursor:pointer}
+  .chip.active{background:rgba(56,189,248,.15);color:var(--cyan);border-color:rgba(56,189,248,.45)}
+  .search{background:#0c1220;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 11px;font-size:13px;min-width:220px}
+  select.search{min-width:auto}
+  .num-chip{display:inline-block;background:rgba(231,179,76,.12);color:var(--accent);border-radius:4px;padding:0 6px;font-size:11px;margin-right:4px;font-weight:600}
+  .notice{background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:12px 15px;font-size:12.5px;color:#c6d6f2;margin-bottom:14px}
+  .toast{position:fixed;right:22px;bottom:22px;background:#1e2b45;border:1px solid var(--accent);color:var(--text);padding:11px 18px;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.4);z-index:99;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:380px;font-size:13px}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+  .log-list{list-style:none;padding:0;margin:8px 0 0;font-size:12.5px;color:#c4cfe3}
+  .log-list li{padding:7px 0;border-bottom:1px dashed var(--border)}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:40px;padding-top:18px;border-top:1px solid var(--border)}
+  @media(max-width:980px){.grid-2,.hero,.calc-layout,.two-col{grid-template-columns:1fr}.status-strip{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="brand-badge">P</div>
+      <h1>物理 AI 主流化验证面板<small>叙事看热度，主流看证据 · 四硬指标跟踪系统</small></h1>
+    </div>
+    <nav class="jumps">
+      <a href="#overview">总览</a>
+      <a href="#indicators">四硬指标</a>
+      <a href="#calc">成本测算器</a>
+      <a href="#matrix">厂商矩阵</a>
+      <a href="#pending">待核证据池</a>
+      <a href="#about">更新与提醒</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="status-strip" id="statusStrip"></div>
+
+  <section class="hero" id="overview">
+    <div class="gauge-wrap">
+      <div id="gaugeSvg"></div>
+      <div class="band-pill" id="bandPill"></div>
+    </div>
+    <div class="hero-right" id="heroRight"></div>
+  </section>
+
+  <div class="section-title" id="indicators">
+    <h2>四个硬指标评分与证据库</h2>
+    <span class="sub">红 &lt;40 未验证 · 黄 40–69 部分验证 · 绿 ≥70 达标｜点击卡片内「校准评分」可在本机调整并留备注</span>
+  </div>
+  <div class="grid-2" id="indCards"></div>
+
+  <div class="section-title" id="calc">
+    <h2>单位有效工时成本测算器（指标 3 交互实验室）</h2>
+    <span class="sub">所有参数实时联动 · 预设可一键切换 · 修改自动保存在本机浏览器</span>
+  </div>
+  <div class="card">
+    <div class="preset-bar" id="presetBar"></div>
+    <div class="calc-layout">
+      <div id="calcInputs"></div>
+      <div id="calcOutputs"></div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>评分历史轨迹</h2>
+    <span class="sub">每次评分变化或每满 7 天自动落一个快照点（历史曲线随运行逐步积累）</span>
+  </div>
+  <div class="card">
+    <div id="historyChart"></div>
+  </div>
+
+  <div class="section-title" id="matrix">
+    <h2>代表厂商 × 四指标对照矩阵</h2>
+    <span class="sub">基于公开披露整理（2026-12 基线）· 点击厂商名查看来源</span>
+  </div>
+  <div class="table-wrap">
+    <table id="matrixTable">
+      <thead><tr><th style="width:15%">厂商 / 产品</th><th>收入成色与买方结构</th><th>接管率与稼动证据</th><th>价格 / 成本锚点</th><th>泛化能力证据</th><th style="width:13%">当前定位</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="section-title" id="pending">
+    <h2>自动巡检 · 待核证据池</h2>
+    <span class="sub" id="pendingCountLabel"></span>
+  </div>
+  <div class="notice">
+    自动任务从 Google News（中英文）与本机实时快讯抓取线索，按四指标关键词归类并做数字/信源加分，<b>自动线索不会擅自改动上方已核评分</b>。你可在线索上点「采纳」纳入本机证据库、或「忽略」隐藏。要让本机修改<b>永久写入云端 data.json 并推送到线上</b>，点击「导出审核结果 JSON」，再在本机运行：<code>python D:\Kimi\physical-ai-panel\_pa_update.py --apply-review 导出文件路径.json</code>
+  </div>
+  <div class="card">
+    <div class="filters" id="pendingFilters"></div>
+    <div class="row-flex" style="justify-content:space-between;margin-bottom:12px">
+      <div class="row-flex">
+        <input class="search" id="pendingSearch" placeholder="搜索标题 / 来源 / 关键词…" oninput="renderPending()">
+        <select class="search" id="pendingSort" onchange="renderPending()">
+          <option value="score">按线索分值排序</option>
+          <option value="date">按发布日期排序</option>
+        </select>
+      </div>
+      <div class="row-flex">
+        <button class="btn primary" onclick="exportReview()">导出审核结果 JSON</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">导入审核 JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importReview(event)">
+        <button class="btn" onclick="resetLocal()">清空本机修改</button>
+      </div>
+    </div>
+    <div id="pendingList"></div>
+  </div>
+
+  <div class="section-title" id="about">
+    <h2>更新机制、提醒规则与巡检日志</h2>
+  </div>
+  <div class="two-col">
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:16px">如何运行与提醒</h3>
+      <ul style="color:#cbd5e1;padding-left:18px;margin:0;line-height:1.85;font-size:13px">
+        <li><b>自动巡检：</b>Windows 计划任务 <code>PhysicalAIPanelUpdate</code>，<span id="schedDesc"></span>。</li>
+        <li><b>更新时提醒（无事不打扰）：</b>① 出现高分新线索（含订单、成本、接管、稼动或泛化实测数据，分值 ≥8）；② 本轮高质量新线索 ≥3 条且总分 ≥18；③ 任一指标评分或灯号发生变化。满足其一即发<b>本机桌面弹窗（45秒自动关闭）</b> + 写入本地提醒存档 <code>reminders\</code>。</li>
+        <li><b>远程推送（可选自动启用）：</b>在 <code>C:\Users\Yitian Shen\.kimi-work\_feishu_webhook.txt</code> 写入飞书机器人地址，或在 <code>_bark_url.txt</code> 写入 iPhone Bark 地址（当前均未配置，故默认走本机弹窗），脚本检测到后自动同步推送，无需改代码。</li>
+        <li><b>评分纪律：</b>关键词自动抓取只进「待核证据池」和近 30 天热度信号，<b>绝不自动篡改已核评分</b>。评分变更只来自人工校准、--set-score 参数或审核 JSON 固化。</li>
+        <li><b>手动立即巡检并上线：</b><code>python D:\Kimi\physical-ai-panel\_pa_update.py</code></li>
+        <li><b>测试一次提醒弹窗：</b><code>python D:\Kimi\physical-ai-panel\_pa_update.py --test-notify</code></li>
+        <li><b>手动改某项已核评分：</b><code>python D:\Kimi\physical-ai-panel\_pa_update.py --set-score i2:28</code>（i1–i4 对应四个指标）</li>
+        <li><b>方法论边界：</b>自动热度统计的「正向/负向」仅按标题关键词粗分，未逐篇核实全文，仅供筛选优先级参考；「已核证据」基线均附原始出处链接。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:16px">最近巡检记录</h3>
+      <ul class="log-list" id="runLogList"></ul>
+    </div>
+  </div>
+
+  <footer>
+    物理 AI 主流化验证面板 · 本地真源 D:\Kimi\physical-ai-panel\ · 线上 <a href="https://amiya866.github.io/physical-ai-panel/" target="_blank">amiya866.github.io/physical-ai-panel/</a><br>
+    数据更新时间：<span id="footAsof"></span> ｜ 本机修改仅保存在当前浏览器 localStorage，导出审核文件后方可固化到线上。
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js?v=20261228090453"></script>
+<script>
+const D = window.PA_DATA;
+const LS_KEY = "pa_panel_local_v1";
+let localState = {scoreOverrides:{}, adopted:[], ignored:[], costScenario:null};
+try { const s = localStorage.getItem(LS_KEY); if(s) localState = Object.assign(localState, JSON.parse(s)); } catch(e){}
+
+let pendingFilter = "all";
+let showIgnored = false;
+
+function saveLocal(){ localStorage.setItem(LS_KEY, JSON.stringify(localState)); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function levelOf(score){ return score < 40 ? "red" : (score < 70 ? "yellow" : "green"); }
+function levelText(l){ return l==="red" ? "未验证 / 早期" : (l==="yellow" ? "部分验证" : "达标 / 主流"); }
+function colorOf(l){ return l==="red" ? "#f87171" : (l==="yellow" ? "#fbbf24" : "#34d399"); }
+function polBadge(p){
+  if(p==="pos") return '<span class="tag pos">正向证据</span>';
+  if(p==="neg") return '<span class="tag neg">负向/卡点证据</span>';
+  return '<span class="tag">中性/事实锚点</span>';
+}
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(window._tt); window._tt=setTimeout(()=>t.classList.remove("show"),3200); }
+
+function effIndicators(){
+  return D.indicators.map(ind => {
+    const ov = localState.scoreOverrides[ind.id];
+    const score = ov && typeof ov.score === "number" ? ov.score : ind.score;
+    const evLocal = localState.adopted.filter(a => a.indId === ind.id);
+    return Object.assign({}, ind, {score, origScore: ind.score, level: levelOf(score), overrideNote: ov ? ov.note : "", overridden: !!ov, allEvidence: evLocal.concat(ind.evidence)});
+  });
+}
+
+function calcSignals(){
+  const cutoff = Date.now() - 30*86400000;
+  const sig = {i1:{n:0,pos:0,neg:0,latest:""}, i2:{n:0,pos:0,neg:0,latest:""}, i3:{n:0,pos:0,neg:0,latest:""}, i4:{n:0,pos:0,neg:0,latest:""}};
+  (D.pending||[]).forEach(p=>{
+    if(!p.indIds) return;
+    const t = Date.parse((p.date||"").replace(" ","T"));
+    if(t && t < cutoff) return;
+    p.indIds.forEach(id=>{
+      if(!sig[id]) return;
+      sig[id].n++;
+      if(p.polarity==="pos") sig[id].pos++;
+      if(p.polarity==="neg") sig[id].neg++;
+      if(!sig[id].latest) sig[id].latest = p.title;
+    });
+  });
+  return sig;
+}
+
+function renderStatus(){
+  const st = D.status || {};
+  document.getElementById("statusStrip").innerHTML = `
+    <div class="st-box"><div class="k">面板数据更新时间</div><div class="v">${esc(D.meta.asof)}</div></div>
+    <div class="st-box"><div class="k">上次自动巡检</div><div class="v">${esc(st.last_check)}</div></div>
+    <div class="st-box"><div class="k">下次计划巡检</div><div class="v">周一 / 周四 09:17</div></div>
+    <div class="st-box"><div class="k">上次提醒触发状态</div><div class="v">${esc(st.last_feishu)}</div></div>`;
+  document.getElementById("footAsof").textContent = D.meta.asof;
+  document.getElementById("schedDesc").textContent = D.meta.schedule_desc;
+  (D.run_log||[]).slice(0,10).forEach(r=>{
+    const li = document.createElement("li");
+    li.textContent = `${r.time} ｜ 新线索 ${r.new_count} 条（高分 ${r.high_count||0}）｜ 云端部署 ${r.deployed?"成功":"未推/失败"} ｜ 提醒：${r.feishu||"未触发"}`;
+    document.getElementById("runLogList").appendChild(li);
+  });
+  if(!(D.run_log||[]).length){
+    document.getElementById("runLogList").innerHTML = "<li>暂无自动巡检记录（首次运行后自动写入）</li>";
+  }
+}
+
+function renderHero(inds){
+  const avg = +(inds.reduce((s,i)=>s+i.score,0)/inds.length).toFixed(1);
+  const minInd = inds.slice().sort((a,b)=>a.score-b.score)[0];
+  const passAll = inds.every(i=>i.score>=50);
+  const isMain = avg>=60 && passAll;
+  let band = "概念叙事期";
+  if(avg>=80 && passAll) band="产业主流期";
+  else if(avg>=60 && passAll) band="规模放量期";
+  else if(avg>=40) band="局部商业闭环验证期";
+  else if(avg>=20) band="试点验证期（叙事主流 · 兑现早期）";
+  document.getElementById("bandPill").textContent = band;
+
+  const R=100, cx=130, cy=122, startA=-210, endA=30;
+  function pt(deg, r){ const rad=deg*Math.PI/180; return [cx+r*Math.cos(rad), cy+r*Math.sin(rad)]; }
+  function arc(d0, d1, r){
+    const p0=pt(d0,r), p1=pt(d1,r);
+    return `M ${p0[0]} ${p0[1]} A ${r} ${r} 0 ${(d1-d0)>180?1:0} 1 ${p1[0]} ${p1[1]}`;
+  }
+  const valDeg = startA + (endA-startA)*(avg/100);
+  const gatePt = pt(startA + (endA-startA)*0.6, R+13);
+  const gatePt2 = pt(startA + (endA-startA)*0.6, R-14);
+  document.getElementById("gaugeSvg").innerHTML = `
+    <svg width="260" height="170" viewBox="0 0 260 170">
+      <path d="${arc(startA,endA,R)}" fill="none" stroke="#27344f" stroke-width="16" stroke-linecap="round"/>
+      <path d="${arc(startA,Math.max(startA+1,valDeg),R)}" fill="none" stroke="${avg>=60?'#34d399':(avg>=40?'#fbbf24':'#e7b34c')}" stroke-width="16" stroke-linecap="round"/>
+      <line x1="${gatePt[0]}" y1="${gatePt[1]}" x2="${gatePt2[0]}" y2="${gatePt2[1]}" stroke="#38bdf8" stroke-width="3"/>
+      <text x="${pt(startA+(endA-startA)*0.6,R+26)[0]}" y="${pt(startA+(endA-startA)*0.6,R+26)[1]+4}" fill="#38bdf8" font-size="10" text-anchor="middle">60 门槛</text>
+      <text x="130" y="108" fill="#e8eef9" font-size="40" font-weight="800" text-anchor="middle">${avg}</text>
+      <text x="130" y="132" fill="#95a3bf" font-size="12" text-anchor="middle">综合验证指数 / 100</text>
+      <text x="22" y="160" fill="#64748b" font-size="10">0</text>
+      <text x="226" y="160" fill="#64748b" font-size="10">100</text>
+    </svg>`;
+
+  const counts = {red:0,yellow:0,green:0};
+  inds.forEach(i=>counts[i.level]++);
+  document.getElementById("heroRight").innerHTML = `
+    <h2>当前判定：${esc(band)}</h2>
+    <p>物理 AI 在<b>资本与政策叙事</b>上已是主流，但在<b>产业兑现</b>上仍处于试点验证期：四项指标为木桶效应，当前最短板是 <b style="color:${colorOf(minInd.level)}">${esc(minInd.name)}（${minInd.score} 分）</b>。要判定进入产业主流，需同时满足「综合均分 ≥60」且「四项全部 ≥50（无红灯短板）」。</p>
+    <p style="font-size:13px">红灯 ${counts.red} 项 · 黄灯 ${counts.yellow} 项 · 绿灯 ${counts.green} 项 ｜ 距主流门槛（均分 60）还差 <b>${Math.max(0,+(60-avg).toFixed(1))}</b> 分 ｜ 红灯分布集中在：${inds.filter(i=>i.level==="red").map(i=>esc(i.short)).join("、")||"无"}</p>
+    <div class="mini-bars">
+      ${inds.map(i=>`
+        <div class="mb">
+          <div class="mb-top"><span><span class="badge ${i.level}" style="padding:1px 7px;margin-right:6px">${levelText(i.level)}</span>${esc(i.short)}${i.overridden?'<span class="tag local">本机校准</span>':''}</span><b style="color:${colorOf(i.level)}">${i.score} 分</b></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${i.score}%;background:${colorOf(i.level)}"></div></div>
+        </div>`).join("")}
+    </div>`;
+}
+
+function renderIndicators(inds, sig){
+  const box = document.getElementById("indCards");
+  box.innerHTML = inds.map(ind=>{
+    const sg = sig[ind.id] || {n:0,pos:0,neg:0};
+    return `
+    <div class="card">
+      <div class="ind-head">
+        <div>
+          <div class="ind-num">HARD INDICATOR 0${ind.num}</div>
+          <div class="ind-title">${esc(ind.name)}</div>
+        </div>
+        <span class="badge ${ind.level}">${levelText(ind.level)}</span>
+      </div>
+      <div class="score-row">
+        <div class="score-num" style="color:${colorOf(ind.level)}">${ind.score}</div>
+        <div class="score-meta">
+          <small>距黄灯(40)还差 ${Math.max(0,40-ind.score)} 分 · 距绿灯(70)还差 ${Math.max(0,70-ind.score)} 分 ${ind.overridden?(' · 线上默认 '+ind.origScore+' 分'):''}</small>
+          <div class="tick-bar">
+            <div class="tick-fill" style="width:${ind.score}%;background:${colorOf(ind.level)}"></div>
+            <div class="tick-mark" style="left:40%"></div>
+            <div class="tick-mark" style="left:70%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kpis">${ind.kpis.map(k=>`<div class="kpi"><div class="v">${esc(k.value)}</div><div class="l">${esc(k.label)}</div><div class="s">${esc(k.sub)}</div></div>`).join("")}</div>
+      <div class="blk">${esc(ind.analysis)}</div>
+      <div class="blk gate"><b>绿灯验证门槛：</b>${esc(ind.gate)}</div>
+      <div class="row-flex" style="margin-top:8px">
+        <button class="btn sm gold" onclick="toggleCalib('${ind.id}')">校准评分</button>
+        <button class="btn sm" onclick="jumpToCalc()">去成本测算器算参数</button>
+      </div>
+      <div class="calib-box" id="calib_${ind.id}">
+        <div class="slider-head"><span>本机校准评分（不改云端，导出审核 JSON 后可固化）</span><b id="calibVal_${ind.id}">${ind.score}</b></div>
+        <input type="range" min="0" max="100" value="${ind.score}" oninput="setCalib('${ind.id}', this.value)">
+        <input class="search" style="width:100%;margin-top:8px" placeholder="校准理由 / 依据链接（建议填写）" value="${esc(ind.overrideNote)}" onchange="setCalibNote('${ind.id}', this.value)">
+        ${ind.overridden?`<div class="row-flex" style="margin-top:8px"><button class="btn sm" onclick="clearCalib('${ind.id}')">恢复线上默认评分</button></div>`:""}
+      </div>
+      ${ind.overrideNote?`<div style="margin-top:8px;font-size:12px;color:var(--accent)">校准备注：${esc(ind.overrideNote)}</div>`:""}
+      <details open>
+        <summary>已核证据（${ind.allEvidence.length} 条）· 点击查看出处与数据</summary>
+        ${ind.allEvidence.map(ev=>`
+          <div class="ev">
+            <div class="ev-top">
+              <span>${esc(ev.date)} · 来源：${esc(ev.source)}</span>
+              <div class="ev-tags">${polBadge(ev.polarity)}${ev.localAdopted?'<span class="tag local">本机采纳</span>':''}</div>
+            </div>
+            <div class="ev-title">${ev.url?`<a href="${esc(ev.url)}" target="_blank" rel="noopener">${esc(ev.title)}</a>`:esc(ev.title)}</div>
+            <p class="ev-detail">${esc(ev.detail)}</p>
+          </div>`).join("")}
+      </details>
+      <div class="signal-line">
+        <span>近30天自动线索：共 <b style="color:var(--text)">${sg.n}</b> 条（正向词 ${sg.pos} / 负向词 ${sg.neg}，未核全文）</span>
+        <span>${sg.n>0 ? '含关键词倾向，仅供筛选优先级' : '自动巡检后将在此统计线索热度'}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+window._indDefault = {};
+function toggleCalib(id){ const el=document.getElementById("calib_"+id); el.style.display = el.style.display==="block" ? "none" : "block"; }
+window.toggleCalib = toggleCalib;
+window.setCalib = function(id, val){
+  const orig = D.indicators.find(i=>i.id===id);
+  const prev = localState.scoreOverrides[id] || {};
+  localState.scoreOverrides[id] = {score: +val, note: prev.note || ""};
+  saveLocal(); refreshAll();
+  const el=document.getElementById("calib_"+id); if(el) el.style.display="block";
+};
+window.setCalibNote = function(id, note){
+  const prev = localState.scoreOverrides[id] || {score: D.indicators.find(i=>i.id===id).score};
+  prev.note = note; localState.scoreOverrides[id] = prev; saveLocal(); refreshAll();
+  const el=document.getElementById("calib_"+id); if(el) el.style.display="block";
+};
+window.clearCalib = function(id){ delete localState.scoreOverrides[id]; saveLocal(); refreshAll(); toast("已恢复线上默认评分"); };
+window.jumpToCalc = function(){ document.getElementById("calc").scrollIntoView({behavior:"smooth"}); };
+
+const CALC_FIELDS = [
+  {k:"price_wan", label:"整机购置价", min:0, max:80, step:0.5, unit:"万元"},
+  {k:"dep_years", label:"折旧年限", min:2, max:12, step:1, unit:"年"},
+  {k:"salvage_pct", label:"残值率", min:0, max:40, step:1, unit:"%"},
+  {k:"work_days", label:"年排班天数", min:150, max:365, step:5, unit:"天"},
+  {k:"shift_hours", label:"每日排班工时（单班8h/双班16h）", min:8, max:24, step:1, unit:"小时"},
+  {k:"util_pct", label:"有效稼动率（扣除换班/充电/故障停机）", min:10, max:98, step:1, unit:"%"},
+  {k:"maint_pct", label:"年运维+能耗+软件费（占整机价比例）", min:3, max:30, step:0.5, unit:"%/年"},
+  {k:"robots_per_op", label:"1 名远程接管员可同时看管台数", min:1, max:30, step:1, unit:"台/人"},
+  {k:"op_wage", label:"远程接管员综合时薪", min:20, max:200, step:1, unit:"元/h"},
+  {k:"defect_pct", label:"作业良率折损（返工/掉件损耗有效工时）", min:0, max:25, step:0.5, unit:"%"},
+  {k:"labor_wage", label:"对标人类蓝领综合时薪（含社保福利）", min:15, max:500, step:1, unit:"元/h"}
+];
+const PRESETS = {
+  cn_now: {label:"中国工厂 · 2026 现状", cfg:{price_wan:20,dep_years:5,salvage_pct:10,work_days:300,shift_hours:16,util_pct:55,maint_pct:12,robots_per_op:2,op_wage:45,defect_pct:5,labor_wage:38,rent_mode:false,rent_month:4200}},
+  us_now: {label:"美国工厂 · 高工资对照", cfg:{price_wan:60,dep_years:5,salvage_pct:10,work_days:300,shift_hours:16,util_pct:65,maint_pct:12,robots_per_op:3,op_wage:75,defect_pct:5,labor_wage:260,rent_mode:false,rent_month:4200}},
+  opt_2030: {label:"2030 乐观情景（中国）", cfg:{price_wan:8,dep_years:6,salvage_pct:10,work_days:330,shift_hours:20,util_pct:85,maint_pct:8,robots_per_op:10,op_wage:45,defect_pct:2,labor_wage:45,rent_mode:false,rent_month:4200}},
+  raas_1x: {label:"RaaS 订阅对照（$499/月类）", cfg:{price_wan:14,dep_years:5,salvage_pct:10,work_days:300,shift_hours:12,util_pct:50,maint_pct:0,robots_per_op:3,op_wage:45,defect_pct:10,labor_wage:38,rent_mode:true,rent_month:3600}}
+};
+let calcCfg = Object.assign({}, PRESETS.cn_now.cfg, D.meta.cost_default, localState.costScenario || {});
+let activePreset = "custom";
+
+function renderCalc(){
+  const pb = document.getElementById("presetBar");
+  pb.innerHTML = Object.entries(PRESETS).map(([k,v])=>`<button class="btn sm ${activePreset===k?'primary':''}" onclick="applyPreset('${k}')">${v.label}</button>`).join("")
+    + `<label class="row-flex" style="margin-left:8px;font-size:13px;color:#cbd5e1;cursor:pointer"><input type="checkbox" ${calcCfg.rent_mode?"checked":""} onchange="setRentMode(this.checked)" style="accent-color:var(--accent)"> 按 RaaS 月租计费（不按购置折旧）</label>`
+    + `<span style="font-size:12px;color:var(--muted)">${activePreset==="custom"?"（当前为自定义参数）":"（点击上方预设可一键切换）"}</span>`;
+
+  const ci = document.getElementById("calcInputs");
+  let html = "";
+  if(calcCfg.rent_mode){
+    html += `<div class="slider-row"><div class="slider-head"><span>每月 RaaS 租金（含基础维保与软件订阅）</span><b>${calcCfg.rent_month} 元/月</b></div><input type="range" min="1000" max="20000" step="100" value="${calcCfg.rent_month}" oninput="setCalcField('rent_month', this.value)"></div>`;
+  }
+  CALC_FIELDS.forEach(f=>{
+    if(calcCfg.rent_mode && (f.k==="price_wan"||f.k==="dep_years"||f.k==="salvage_pct"||f.k==="maint_pct")) return;
+    html += `<div class="slider-row">
+      <div class="slider-head"><span>${f.label}</span><b>${calcCfg[f.k]} ${f.unit}</b></div>
+      <input type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${calcCfg[f.k]}" oninput="setCalcField('${f.k}', this.value)">
+    </div>`;
+  });
+  ci.innerHTML = html;
+
+  const price = calcCfg.price_wan * 10000;
+  const annualFixed = calcCfg.rent_mode ? calcCfg.rent_month*12 : (price*(1-calcCfg.salvage_pct/100)/calcCfg.dep_years + price*calcCfg.maint_pct/100);
+  const schedHours = calcCfg.work_days * calcCfg.shift_hours;
+  const effFactor = (calcCfg.util_pct/100) * (1 - calcCfg.defect_pct/100);
+  const effHours = schedHours * effFactor;
+  const fixedPerEff = effHours>0 ? annualFixed / effHours : 999999;
+  const opPerSched = calcCfg.op_wage / Math.max(0.1, calcCfg.robots_per_op);
+  const opPerEff = effFactor>0 ? opPerSched / effFactor : 999999;
+  const robotCost = fixedPerEff + opPerEff;
+  const labor = calcCfg.labor_wage;
+  const ratio = labor>0 ? robotCost / labor : 0;
+  const diff = labor - robotCost;
+  const maxPriceRaw = ((labor - opPerEff) * effHours) / (calcCfg.rent_mode ? 1 : (1-calcCfg.salvage_pct/100)/calcCfg.dep_years + calcCfg.maint_pct/100);
+  const minUtilRaw = (annualFixed/schedHours + opPerSched) / labor; // 良率外按名义稼动，作参考下限
+  const annualSaving = diff * effHours;
+  const payback = (!calcCfg.rent_mode && price>0 && annualSaving>0) ? price / annualSaving : null;
+
+  const verdictOk = robotCost < labor;
+  const verdictColor = verdictOk ? "#34d399" : "#f87171";
+  const verdictText = verdictOk
+    ? `已跨过成本交叉点：机器人比蓝领每有效小时便宜 ${diff.toFixed(1)} 元（约为蓝领成本的 ${(ratio*100).toFixed(0)}%）`
+    : `尚未跨过成本交叉点：机器人每小时比蓝领贵 ${Math.abs(diff).toFixed(1)} 元（约为蓝领成本的 ${(ratio*100).toFixed(0)}%）`;
+
+  document.getElementById("calcOutputs").innerHTML = `
+    <div class="blk" style="border-left-color:${verdictColor};font-weight:700;font-size:14px">${verdictText}</div>
+    <div class="out-grid">
+      <div class="out-box"><div class="k">机器人综合成本（元/有效工时）</div><div class="v" style="color:${verdictColor}">${robotCost.toFixed(1)}</div><div class="s">固定摊销 ${fixedPerEff.toFixed(1)} + 接管人力 ${opPerEff.toFixed(1)}</div></div>
+      <div class="out-box"><div class="k">人类蓝领对标时薪（元/h）</div><div class="v">${labor.toFixed(1)}</div><div class="s">年有效产出工时：${Math.round(effHours).toLocaleString()} h（名义排班 ${Math.round(schedHours).toLocaleString()} h）</div></div>
+      <div class="out-box"><div class="k">交叉点最高整机价（当前其余参数不变）</div><div class="v">${maxPriceRaw>0 ? (maxPriceRaw/10000).toFixed(2)+" 万元" : "不可达"}</div><div class="s">${labor<=opPerEff ? "接管人力摊算已超蓝领时薪，整机白送也亏" : ("当前为 "+calcCfg.price_wan+" 万元")}</div></div>
+      <div class="out-box"><div class="k">交叉点所需最低有效稼动率（不含良率折损口径）</div><div class="v">${minUtilRaw<=1 ? (minUtilRaw*100).toFixed(0)+"%" : ">100% 不可达"}</div><div class="s">当前设定有效稼动率 ${calcCfg.util_pct}% ｜ ${payback!==null ? "静态回收期约 "+payback.toFixed(1)+" 年" : "静态回收期：不可算（无正向年节省）"}</div></div>
+    </div>
+    <div class="cmp-bar"><div class="lbl"><span>机器人综合时成本</span><b>${robotCost.toFixed(1)} 元/h</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, robotCost/Math.max(robotCost,labor,1)*100)}%;background:${verdictColor}"></div></div></div>
+    <div class="cmp-bar"><div class="lbl"><span>人类蓝领综合时薪</span><b>${labor.toFixed(1)} 元/h</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, labor/Math.max(robotCost,labor,1)*100)}%;background:#38bdf8"></div></div></div>
+    <div class="formula">
+      计算公式：有效产出工时 = 年排班天数 × 每日排班工时 × 有效稼动率 × (1 − 良率折损)；<br>
+      固定摊销 = (整机价×(1−残值率)/折旧年限 + 整机价×年运维费率) ÷ 有效产出工时（RaaS 模式取 月租×12）；<br>
+      接管人力摊算 = (接管员时薪 ÷ 同时看管台数) ÷ (有效稼动率×(1−良率折损)) —— 按每排班小时占用 1/N 操作员折算到有效工时。<br>
+      <b>关键洞察：</b>① 远程接管占比不降，「机器白送」也跨不过交叉点（上式右栏会直接显示不可达）；② 同样 20 万元的机器人，在美国工厂（蓝领时薪约 250–280 元/h）往往直接过关，在中国工厂（35–40 元/h）则需要整机大幅降价 + 稼动率提升 + 一人看十台同时成立。
+    </div>`;
+}
+window.applyPreset = function(k){ calcCfg = Object.assign({}, PRESETS[k].cfg); activePreset = k; localState.costScenario = calcCfg; saveLocal(); renderCalc(); };
+window.setCalcField = function(k, v){ calcCfg[k] = +v; activePreset = "custom"; localState.costScenario = calcCfg; saveLocal(); renderCalc(); };
+window.setRentMode = function(on){ calcCfg.rent_mode = on; activePreset = "custom"; localState.costScenario = calcCfg; saveLocal(); renderCalc(); };
+
+function renderHistory(){
+  const h = D.history || [];
+  const W=920,H=250,L=42,R=20,T=20,B=36;
+  const colors = {i1:"#f87171", i2:"#38bdf8", i3:"#e7b34c", i4:"#a78bfa", avg:"#34d399"};
+  const labels = {i1:"收入成色", i2:"接管与稼动", i3:"成本交叉", i4:"泛化半径", avg:"综合均分"};
+  const n = h.length;
+  const x = i => n<=1 ? W/2 : L + (W-L-R)*i/(n-1);
+  const y = v => H-B - (H-T-B)*v/100;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  [0,25,50,75,100].forEach(v=>{
+    svg += `<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#27344f" stroke-dasharray="${v===60?'':'3,4'}" stroke-width="1"/>`;
+    svg += `<text x="${L-8}" y="${y(v)+4}" fill="#64748b" font-size="10" text-anchor="end">${v}</text>`;
+  });
+  ["i1","i2","i3","i4","avg"].forEach(k=>{
+    const pts = h.map((d,i)=>`${x(i)},${y(d[k])}`).join(" ");
+    const sw = k==="avg" ? 3 : 1.8;
+    if(n>1) svg += `<polyline points="${pts}" fill="none" stroke="${colors[k]}" stroke-width="${sw}" ${k!=="avg"?'opacity="0.85"':''}/>`;
+    h.forEach((d,i)=>{ svg += `<circle cx="${x(i)}" cy="${y(d[k])}" r="${k==='avg'?4:3}" fill="${colors[k]}"/>`; });
+    svg += `<text x="${x(n-1)+8}" y="${y(h[n-1][k])+4}" fill="${colors[k]}" font-size="10">${labels[k]} ${h[n-1][k]}</text>`;
+  });
+  h.forEach((d,i)=>{
+    if(n<=10 || i%Math.ceil(n/10)===0 || i===n-1){
+      svg += `<text x="${x(i)}" y="${H-12}" fill="#64748b" font-size="10" text-anchor="middle">${esc((d.date||"").slice(5))}</text>`;
+    }
+  });
+  svg += `</svg>`;
+  document.getElementById("historyChart").innerHTML = svg + `<div style="font-size:12px;color:var(--muted);margin-top:4px">当前共 ${n} 个快照点（建档日 ${esc(h[0]?.date||"")}），首次自动更新后将逐步连成曲线。</div>`;
+}
+
+function renderMatrix(){
+  document.querySelector("#matrixTable tbody").innerHTML = D.companies.map(c=>`
+    <tr>
+      <td><div class="co-name"><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a></div><div class="co-prod">${esc(c.product)}</div></td>
+      <td>${esc(c.c1)}</td>
+      <td>${esc(c.c2)}</td>
+      <td>${esc(c.c3)}</td>
+      <td>${esc(c.c4)}</td>
+      <td><span class="badge ${c.level}">${esc(c.tag)}</span></td>
+    </tr>`).join("");
+}
+
+function renderPending(){
+  const ignoredSet = new Set(localState.ignored);
+  const adoptedIds = new Set(localState.adopted.map(a=>a.pid));
+  const totalRaw = (D.pending||[]).length;
+  const activeList = (D.pending||[]).filter(p=>!adoptedIds.has(p.id) && (showIgnored ? true : !ignoredSet.has(p.id)));
+  document.getElementById("pendingCountLabel").textContent = `自动池共 ${totalRaw} 条 · 当前显示 ${activeList.length} 条 · 本机已采纳 ${localState.adopted.length} 条 · 已忽略 ${ignoredSet.size} 条`;
+
+  const filters = [
+    ["all","全部指标"], ["i1","1·收入成色"], ["i2","2·接管稼动"], ["i3","3·成本交叉"], ["i4","4·泛化半径"], ["high","仅高分(≥7)"]
+  ];
+  let fHtml = filters.map(([k,l])=>`<button class="chip ${pendingFilter===k?'active':''}" onclick="setPFilter('${k}')">${l}</button>`).join("");
+  fHtml += `<label class="row-flex" style="font-size:12.5px;color:var(--muted);margin-left:8px;cursor:pointer"><input type="checkbox" ${showIgnored?'checked':''} onchange="toggleShowIgnored(this.checked)" style="accent-color:var(--accent)"> 显示已忽略</label>`;
+  document.getElementById("pendingFilters").innerHTML = fHtml;
+
+  const q = (document.getElementById("pendingSearch").value||"").toLowerCase();
+  const sortBy = document.getElementById("pendingSort").value;
+  let list = activeList.filter(p=>{
+    if(pendingFilter==="high" && (p.score||0)<7) return false;
+    if(["i1","i2","i3","i4"].includes(pendingFilter) && !(p.indIds||[]).includes(pendingFilter)) return false;
+    if(q && !((p.title||"")+" "+(p.source||"")+" "+(p.summary||"")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  list.sort((a,b)=> sortBy==="date" ? String(b.date||"").localeCompare(String(a.date||"")) : (b.score||0)-(a.score||0) || String(b.date||"").localeCompare(String(a.date||"")));
+  list = list.slice(0, 120);
+
+  const box = document.getElementById("pendingList");
+  if(!list.length){
+    box.innerHTML = `<div style="color:var(--muted);padding:24px;text-align:center">当前筛选条件下没有待核线索。运行 <code>python D:\\Kimi\\physical-ai-panel\\_pa_update.py</code> 立即抓取最新线索。</div>`;
+    return;
+  }
+  box.innerHTML = list.map(p=>{
+    const isIgn = ignoredSet.has(p.id);
+    return `<div class="ev" style="${isIgn?'opacity:.5':''}">
+      <div class="ev-top">
+        <div class="ev-tags">
+          <span class="tag local">分值 ${p.score||0}</span>
+          ${(p.indIds||[]).map(id=>`<span class="tag">${esc(({i1:"收入成色",i2:"接管稼动",i3:"成本交叉",i4:"泛化半径"})[id]||id)}</span>`).join("")}
+          ${polBadge(p.polarity)}
+          <span class="tag">${p.origin==="local_news"?"本地快讯":"Google News"}</span>
+        </div>
+        <span>${esc(p.date)} · ${esc(p.source)}</span>
+      </div>
+      <div class="ev-title">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>`:esc(p.title)}</div>
+      ${(p.nums||[]).length?`<div style="margin:4px 0">${p.nums.map(n=>`<span class="num-chip">${esc(n)}</span>`).join("")}</div>`:""}
+      <div class="row-flex" style="margin-top:8px">
+        <button class="btn sm primary" onclick="adoptPending('${p.id}')">采纳为已核证据</button>
+        <button class="btn sm" onclick="togglePolarityPending('${p.id}')" title="采纳前切换正/负向标记">设为${p.polarity==="pos"?"负向":(p.polarity==="neg"?"中性":"正向")}</button>
+        <button class="btn sm" onclick="ignorePending('${p.id}')">${isIgn?"取消忽略":"忽略"}</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+window.setPFilter = function(k){ pendingFilter=k; renderPending(); };
+window.toggleShowIgnored = function(v){ showIgnored=v; renderPending(); };
+window.ignorePending = function(pid){
+  const i = localState.ignored.indexOf(pid);
+  if(i>=0) localState.ignored.splice(i,1); else localState.ignored.push(pid);
+  saveLocal(); renderPending();
+};
+window.togglePolarityPending = function(pid){
+  const p = D.pending.find(x=>x.id===pid); if(!p) return;
+  p.polarity = p.polarity==="pos" ? "neg" : (p.polarity==="neg" ? "neu" : "pos");
+  renderPending(); toast("已切换本条极性（采纳后生效到本机证据库）");
+};
+window.adoptPending = function(pid){
+  const p = D.pending.find(x=>x.id===pid); if(!p) return;
+  const indIds = (p.indIds&&p.indIds.length)?p.indIds:["i3"];
+  indIds.forEach(indId=>{
+    if(localState.adopted.some(a=>a.pid===pid && a.indId===indId)) return;
+    localState.adopted.unshift({
+      pid, id:"local_"+pid+"_"+indId, indId,
+      date:(p.date||"").slice(0,10), polarity:p.polarity||"neu",
+      source:p.source||"自动巡检采纳", title:p.title, detail:(p.summary||p.title)+"（本条由待核证据池本机采纳，原文链接附左）", url:p.url, localAdopted:true
+    });
+  });
+  saveLocal(); refreshAll(); toast(`已采纳到 ${indIds.map(id=>({i1:"收入成色",i2:"接管稼动",i3:"成本交叉",i4:"泛化半径"})[id]).join("、")} 的本机证据库`);
+};
+
+function downloadJson(obj, name){
+  const blob = new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+window.exportReview = function(){
+  const out = {
+    exported_at: new Date().toISOString(), base_asof: D.meta.asof,
+    scoreOverrides: localState.scoreOverrides, adopted: localState.adopted, ignored: localState.ignored, costScenario: calcCfg
+  };
+  const dt = new Date(), pad=n=>String(n).padStart(2,"0");
+  downloadJson(out, `pa_review_${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}_${pad(dt.getHours())}${pad(dt.getMinutes())}.json`);
+  toast("已导出审核 JSON。在 D:\\Kimi\\physical-ai-panel 下运行 --apply-review 即可固化并上线");
+};
+window.importReview = function(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const j = JSON.parse(r.result);
+      if(j.scoreOverrides) localState.scoreOverrides = Object.assign(localState.scoreOverrides, j.scoreOverrides);
+      if(j.ignored) localState.ignored = Array.from(new Set(localState.ignored.concat(j.ignored)));
+      if(j.adopted) j.adopted.slice().reverse().forEach(a=>{ if(!localState.adopted.some(x=>x.id===a.id)) localState.adopted.unshift(a); });
+      if(j.costScenario){ localState.costScenario = j.costScenario; calcCfg = Object.assign({}, calcCfg, j.costScenario); }
+      saveLocal(); refreshAll(); renderCalc(); toast("已导入审核 JSON 到本机");
+    }catch(err){ alert("文件解析失败："+err); }
+  };
+  r.readAsText(f); e.target.value="";
+};
+window.resetLocal = function(){
+  localState = {scoreOverrides:{}, adopted:[], ignored:[], costScenario:null};
+  saveLocal(); calcCfg = Object.assign({}, PRESETS.cn_now.cfg); activePreset="cn_now";
+  refreshAll(); renderCalc(); toast("已清空本机修改，恢复线上默认");
+};
+
+function refreshAll(){
+  const inds = effIndicators();
+  renderHero(inds);
+  renderIndicators(inds, calcSignals());
+  document.getElementById("pendingCountLabel") && renderPending();
+}
+renderStatus();
+renderMatrix();
+renderCalc();
+refreshAll();
+</script>
+</body>
+</html>

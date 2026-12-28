@@ -1,0 +1,563 @@
+{
+  "meta": {
+    "title": "物理 AI 主流化验证面板",
+    "subtitle": "四个硬指标跟踪：收入成色 · 接管与稼动 · 工时成本交叉点 · 泛化半径",
+    "created_at": "2026-12-28",
+    "asof": "2026-12-28 09:04",
+    "schedule_desc": "每周一、周四 09:17 自动巡检（Windows 任务 PhysicalAIPanelUpdate）",
+    "remind_rule": "出现高价值新证据或指标评分/灯号变化时：本机弹窗(45s自动关)+提醒存档；配置飞书/Bark文件后自动同步远程推送；无更新不打扰",
+    "online_url": "https://amiya866.github.io/physical-ai-panel/",
+    "mainstream_rule": "综合均分 ≥60 且四项全部 ≥50（无红灯短板）才判定进入产业主流区间",
+    "cost_default": {
+      "price_wan": 20,
+      "dep_years": 5,
+      "salvage_pct": 10,
+      "work_days": 300,
+      "shift_hours": 16,
+      "util_pct": 55,
+      "maint_pct": 12,
+      "robots_per_op": 2,
+      "op_wage": 45,
+      "defect_pct": 5,
+      "labor_wage": 38
+    }
+  },
+  "indicators": [
+    {
+      "id": "i1",
+      "num": 1,
+      "short": "收入成色",
+      "name": "非科研/非关联方收入占比与复购率",
+      "score": 24,
+      "level": "red",
+      "threshold_yellow": 40,
+      "threshold_green": 70,
+      "verdict": "出货高增，但主力买家仍是高校科研与开发者，工业付费复购尚未成为收入主引擎。",
+      "kpis": [
+        {
+          "label": "宇树人形·科研教育收入占比",
+          "value": "73.60%",
+          "sub": "2025年1-9月招股书口径"
+        },
+        {
+          "label": "宇树人形·行业应用占比",
+          "value": "9.01%",
+          "sub": "商业消费另占 17.39%"
+        },
+        {
+          "label": "对照：宇树四足行业应用占比",
+          "value": "26.12%",
+          "sub": "四足科研占比已从52.7%降至31.6%，结构迁移耗时数年"
+        }
+      ],
+      "analysis": "人形机器人的出货量高增掩盖了买方结构问题：科研教育买家买的是研究平台，靠预算驱动、不核算回本周期，天然难复购上量；工业买家按替代人力算账，才产生持续复购。目前头部出货大户的非科研收入占比约四分之一，行业应用不足一成。Figure 虽有 BMW 长期标杆，但其 BotQ 前期下线的 350+ 台 Figure 03 主要流向内部研发、数据采集与场景开发，而非外部客户产线。",
+      "gate": "头部厂商非科研/非关联方收入占比 ≥60%，其中真实行业应用（生产/物流作业）≥30%，老客户复购订单占比 ≥40%，并由财报/招股书或可核查审计数据支撑。",
+      "evidence": [
+        {
+          "id": "e1_1",
+          "date": "2026-07-06",
+          "polarity": "neg",
+          "source": "宇树招股书 / 第一财经 / 凤凰网",
+          "title": "宇树招股书披露：2025年1-9月人形收入73.60%来自科研教育，工业场景仅9%",
+          "detail": "人形收入结构为科研教育 73.60%、商业消费 17.39%、行业应用 9.01%；2025 全年人形收入 8.68 亿元（占总营收 51.78%），毛利率 62.91%，但下游仍以高校和科研机构为主。",
+          "url": "https://i.ifeng.com/c/8uXk1dvDNMh"
+        },
+        {
+          "id": "e1_2",
+          "date": "2026-11-03",
+          "polarity": "pos",
+          "source": "网易财经 / 宇树招股书",
+          "title": "四足对照组提供正向样本：宇树四足行业应用占比升至26.12%，科研占比降至31.58%",
+          "detail": "2025年前三季度宇树四足商业消费占42.3%、行业应用26.12%，证明一旦找到电力巡检等真实刚需场景，收入结构可以完成从科研到行业的迁移——人形能否复制仍是观察点。",
+          "url": "https://www.163.com/dy/article/KQ3CQI7G05129QAF.html"
+        },
+        {
+          "id": "e1_3",
+          "date": "2026-04-29",
+          "polarity": "neu",
+          "source": "Figure 官方 / Robozaps 汇总",
+          "title": "Figure BotQ 累计交付350+台 Figure 03，但主要流向内部研发与数据/场景开发",
+          "detail": "Figure 于 2026-04 披露 BotQ 工厂生产节拍从 1 台/天提升至 1 台/小时，累计下线超 350 台 Figure 03，用途包括内部研究、数据采集、家务开发及商业场景开发。生产爬坡≠外部付费装机。",
+          "url": "https://blog.robozaps.com/b/figure-01-vs-tesla-optimus-gen-2"
+        },
+        {
+          "id": "e1_4",
+          "date": "2026-05-26",
+          "polarity": "pos",
+          "source": "HokAI / Figure 合作披露",
+          "title": "Figure 签下 Catalyst Brands（JCPenney 母公司）物流部署协议，锚点客户扩容",
+          "detail": "合作自内华达州 Reno 物流中心起步（2026-05-26 宣布）；叠加 BMW Spartanburg 于 2026-06 引入 Figure 03 做 sequencing 工序，外部商业客户结构在拓展，但尚未披露付费规模与复购订单量。",
+          "url": "https://hokai.io/hub/companies/figure-ai"
+        },
+        {
+          "id": "e1_5",
+          "date": "2026-09-20",
+          "polarity": "neg",
+          "source": "Inspiring Circle / 行业报道",
+          "title": "监管被曝放缓部分人形机器人企业 IPO 节奏，关注估值与收入可持续性",
+          "detail": "市场对收入含金量与持续性的质疑已进入监管视野，单纯依赖关联交易或示范性采购的订单面临更严格审视。",
+          "url": "https://inspiringcircle.com/article/the-humanoid-reality-check-why-robots-now-have-to-prove-they-can-sell"
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "num": 2,
+      "short": "接管与稼动",
+      "name": "人工接管率与稼动率",
+      "score": 20,
+      "level": "red",
+      "threshold_yellow": 40,
+      "threshold_green": 70,
+      "verdict": "可靠性黑箱：多数厂商不披露 MTBF 与接管率，已披露标杆工时折算日均有效工时仍偏低。",
+      "kpis": [
+        {
+          "label": "Figure 02 BMW 累计运行工时",
+          "value": "~1,250h",
+          "sub": "历时约10–11个月，日均约3.8h"
+        },
+        {
+          "label": "长程真机成功率基线",
+          "value": "70–80%",
+          "sub": "ICLR26 VLA综述：从80%提到99%仍未解决"
+        },
+        {
+          "label": "非结构化环境(E3)覆盖",
+          "value": "~2%",
+          "sub": "Anthropic 物理任务分级，开放环境能力极早期"
+        }
+      ],
+      "analysis": "演示视频里的一次成功，和产线上连续跑满一个班次是两回事。Figure 02 在 BMW 约 10–11 个月累计约 1,250 小时运行（搬运 9 万+ 零部件、参与 3 万辆 X3 生产），折算下来每天有效运行约 3.8 小时，说明非生产停机、换电维护、人工介入和任务调试时间占比不低。工业精细操作（如精密插接、柔性线束）仍普遍需要人类遥控兜底，而行业对远程接管比例和平均无故障时间（MTBF）几乎没有统一披露。",
+      "gate": "在付费客户真实产线上连续一个季度（≥60天）披露可核查数据：8 小时班次有效稼动率 ≥80%，人工接管 ≤1 次/100 有效工时（每班 ≤0.08 次），整机 MTBF ≥1,000 小时且仍在提升。",
+      "evidence": [
+        {
+          "id": "e2_1",
+          "date": "2026-03-01",
+          "polarity": "neu",
+          "source": "Figure 2025-11 披露 / AIRobotVerse",
+          "title": "Figure 02 BMW 实绩：约10–11个月累计约1,250小时运行、搬运超9万件零件、参与超3万辆X3生产",
+          "detail": "这是行业最扎实的第三方工厂实绩之一，但 1,250h / 约330天 ≈ 日均 3.8h，说明距离全班次高稼动仍有明显差距；Figure 03 已于 2026-06 重返 Spartanburg 承担 sequencing 物流工序。",
+          "url": "https://www.airobotphysical.com/guides/figure-03-review-2026/"
+        },
+        {
+          "id": "e2_2",
+          "date": "2026-04-29",
+          "polarity": "neg",
+          "source": "界面新闻 / 36氪《人形机器人，穿越生死线》",
+          "title": "产业调研：工业精细操作仍需人工遥控兜底，开放动态空间泛化远远不够",
+          "detail": "报道指出，当前人形下游主要是工厂实训、高校和科研机构；即便在工业场景，精细操作仍需人类遥控介入，尚不能稳定替代人工独立作业。",
+          "url": "https://m.jiemian.com/article/14352639.html"
+        },
+        {
+          "id": "e2_3",
+          "date": "2026-06-30",
+          "polarity": "pos",
+          "source": "Figure 官方新闻页 / ETF Database 转引",
+          "title": "Figure 披露完成 200 小时连续分拣测试，处理 12,732 件包裹",
+          "detail": "长时连续运行演示（200小时 / 12,732件，平均约63.7件/小时）是正向信号，但属于特定任务测试环境，仍需观察非受控节拍与全年客户现场稼动数据。",
+          "url": "https://theresarobotforthat.com/blog/tesla-optimus-vs-figure-03/"
+        },
+        {
+          "id": "e2_4",
+          "date": "2026-08-05",
+          "polarity": "neg",
+          "source": "Pandaily / Gartner 2026 预测",
+          "title": "Gartner 与产业界警示：人形在仓储物流替代人力的成熟度远落后于炒作",
+          "detail": "仓储主流 ROI 方案仍是 AMR、输送线和专用分拣工作站；人形目前主要处理边缘补位场景，稼动率、安全认证和集成成本是规模化卡点。",
+          "url": "https://pandaily.com/china-humanoid-robot-2026-production-boom-vs-deployment-reality-jul2026"
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "num": 3,
+      "short": "成本交叉点",
+      "name": "单位有效工时成本 Crossover",
+      "score": 28,
+      "level": "red",
+      "threshold_yellow": 40,
+      "threshold_green": 70,
+      "verdict": "理论满负荷成本($2/h)很诱人，但真实稼动率与折旧摊薄后，全球仅 0.3% 岗位任务具备成本优势。",
+      "kpis": [
+        {
+          "label": "当前有成本竞争力的任务占比",
+          "value": "0.3%",
+          "sub": "Anthropic 2026 研究，含历史外推40年到10%"
+        },
+        {
+          "label": "远期乐观理论运营成本",
+          "value": "~$2/h",
+          "sub": "罗兰贝格2026：充分折旧+高稼动前提"
+        },
+        {
+          "label": "价格带参考",
+          "value": "$4.9k–$100k",
+          "sub": "宇树R1 $4,900 / G1 $13,500 / H2 Plus $10万"
+        }
+      ],
+      "analysis": "「2 美元/小时」的前提是设备已充分折旧且保持极高稼动率——相当于只看现金变动成本、不算折旧和停机。一旦把购置价摊入有效工时（分母=排班时长×稼动率×作业良率），再叠加上远程接管人力摊算，每小时成本会成倍放大。Anthropic 2026 年基于 O*NET 任务库的研究测算：现有机器人在能力、速度与可靠性达标的前提下，仅在 0.3% 的岗位任务上比人便宜，按过去 50 年价格下降趋势外推需 40 年才能达到 10%。另外工资地域差巨大：同样一台 20 万元的机器人，在美国工厂对比 $35–45/h 蓝领容易算账，在中国工厂对比约 35–40 元/h 蓝领时薪则压力很大。点击上方「成本测算器」可自己拉动参数验证。",
+      "gate": "在中国制造业场景（综合人工成本 ≤40 元/h）下，客户现场实测机器人综合每小时成本（含折旧、运维、能耗、远程接管与良率折损）稳定低于蓝领综合时薪，且静态回本周期 ≤3 年。",
+      "evidence": [
+        {
+          "id": "e3_1",
+          "date": "2026-12-01",
+          "polarity": "neg",
+          "source": "Anthropic《What work can robots do?》(Legate-Yang 2026)",
+          "title": "Anthropic 测算：当前机器人仅在 0.3% 岗位任务上成本优于人力，按历史降价趋势40年才到10%",
+          "detail": "覆盖美国 O*NET 约 7,594 项体力任务：机器人能力可触及约 74% 的体力任务（对应 34% 总工时），但大多需专用或受控环境；真正同时满足能力与成本竞争力的任务仅 0.3%。这是反驳「快速全面替代」最硬的量化锚。",
+          "url": "https://www.anthropic.com/research/what-work-can-robots-do"
+        },
+        {
+          "id": "e3_2",
+          "date": "2026-04-15",
+          "polarity": "pos",
+          "source": "Roland Berger 官方新闻稿",
+          "title": "罗兰贝格《Humanoid Robots 2026》：未来运行成本有望低至约 2 美元/小时",
+          "detail": "原文明确限定为未来(future)运行成本，核心前提是充分折旧与高稼动率；该研究看好高工资国家（如德国）用机器人对冲技工短缺，预计 2035 年行业收入 3,000 亿美元（乐观 7,500 亿）。",
+          "url": "https://www.rolandberger.com/en/media/2026/labor-for-2-dollars-per-hour-humanoid-robots-as-the-next-trillion-dollar-indust"
+        },
+        {
+          "id": "e3_3",
+          "date": "2026-10-09",
+          "polarity": "neu",
+          "source": "WhichBot 价格核查 / 厂商公开报价",
+          "title": "公开价格带极度分化：科研级 $4,900 起，工业级机型普遍不公开报价（一单一议）",
+          "detail": "宇树 R1 约 $4,900、G1 $13,500、H2 Plus 约 $100,000；1X NEO 家用定价 $20,000 或 $499/月（订阅制）；Figure、Agility、Apptronik 工业机型均无公开统一售价，且低价科研配置不含复杂灵巧操作负载与长时续航。",
+          "url": "https://whichbot.net/guides/humanoid-robot-price"
+        },
+        {
+          "id": "e3_4",
+          "date": "2026-05-12",
+          "polarity": "neu",
+          "source": "IDTechEx 2026-05 报告",
+          "title": "IDTechEx：人形机器人开始展现 ROI，但高度取决于「有效产出」而非名义小时数",
+          "detail": "成本每小时的比较只有在机器人稼动率、任务连续性、产出节拍与人类相当或更高时才有意义；低稼动会迅速吃掉硬件降价红利。",
+          "url": "https://www.idtechex.com/en/research-article/humanoid-robots-show-roi-but-success-depends-on-effective-output/34724"
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "num": 4,
+      "short": "泛化半径",
+      "name": "泛化半径（跨工厂/跨场景迁移）",
+      "score": 30,
+      "level": "red",
+      "threshold_yellow": 40,
+      "threshold_green": 70,
+      "verdict": "仿真榜单已刷爆（LIBERO >95%），但真机跨新环境零样本成功率与工业级 99% 稳定性仍是鸿沟。",
+      "kpis": [
+        {
+          "label": "仿真 LIBERO 主流水平",
+          "value": ">95%",
+          "sub": "已饱和，无需大模型预训练也可达"
+        },
+        {
+          "label": "真机长程成功率常见区间",
+          "value": "70–80%",
+          "sub": "距离工业级 99%+ 仍需 RL/数据突破"
+        },
+        {
+          "label": "ICLR26 VLA 投稿数",
+          "value": "164篇",
+          "sub": "同比增18倍，研究热度极高"
+        }
+      ],
+      "analysis": "泛化要区分「演示里没见过的杯子」和「另一家工厂没见过的产线」。ICLR 2026 VLA 投稿综述指出：LIBERO 仿真基准已饱和（95–98% 是常态，普通 Diffusion Policy 不加 VLA 也能做到），SIMPLER 跨论文结果在 40–99% 大幅跳动、可比性差；学界共识是当前真机长程任务从 70–80% 成功率提升到可部署的 99% 仍未解决。π0.5 等模型在未见家庭环境多步整理任务上证明了开放世界语义泛化可行，但「有意义的成功」离工厂毫秒级节拍与零容错要求还有距离。",
+      "gate": "同一模型权重直接迁移到未参与训练的新工厂/新家庭（不在原场地微调或仅用 <100 条示教样本微调 <2 小时），目标任务成功率 ≥90%、单步精度满足工业公差，且由客户或第三方复测。",
+      "evidence": [
+        {
+          "id": "e4_1",
+          "date": "2025-10-15",
+          "polarity": "neu",
+          "source": "Moritz Reuss《State of VLA Research at ICLR 2026》",
+          "title": "ICLR 2026 VLA 综述：仿真榜单已饱和，真机从70–80%到99%成功率仍是未解难题",
+          "detail": "90% 论文测试 LIBERO/SIMPLER/CALVIN，LIBERO 95–98% 无法区分模型优劣且非大模型专属；SIMPLER Bridge 成功率跨度 40–99%，跨论文对比噪声大；大模型策略极易对仿真基准过拟合，真机结果才可信。",
+          "url": "https://mbreuss.github.io/blog_post_iclr_26_vla.html"
+        },
+        {
+          "id": "e4_2",
+          "date": "2026-07-27",
+          "polarity": "pos",
+          "source": "IoT Digital Twin PLM / Physical Intelligence π0.5 解析",
+          "title": "π0.5 路线验证开放世界语义泛化可行：在未训练过的家庭环境执行多步整理任务",
+          "detail": "通过异构数据共训实现跨环境泛化是正向进展，证明「具身智能可以走出实验室房间」；但分析同时强调，真正分布外(OOD)场景的闭环成功率仍处于非平凡但未工业化的区间。",
+          "url": "https://iotdigitaltwinplm.com/physical-intelligence-pi05-vla-robot-foundation-model-2026/"
+        },
+        {
+          "id": "e4_3",
+          "date": "2026-07-17",
+          "polarity": "neu",
+          "source": "Cervo Technology VLA 统计报告",
+          "title": "三代模型泛化对比：RT-1 未见过指令仅32%，RT-2 借互联网知识升至62%，真机百任务基准成新标尺",
+          "detail": "早期 RT-1 已见指令成功率 97%、未见指令跌至约 32%，RT-2 靠网络知识迁移翻倍至 62%；当前行业转向蚂蚁 GM-100 等 100 任务真机基准检验泛化。",
+          "url": "https://cervo-tech.com/blog/vla-model-statistics-2026.html"
+        },
+        {
+          "id": "e4_4",
+          "date": "2026-10-03",
+          "polarity": "neu",
+          "source": "虎嗅 / 云深处招股书分析",
+          "title": "户外巡检路线另辟蹊径：不拼通用家庭泛化，先聚焦电力/应急等限定非结构化场景",
+          "detail": "云深处 DR02（IP66、-20~55℃）聚焦电力作业与应急消防，代表「限定域高泛化」路线——避开全开放家庭泛化难题，先在环境边界清晰的 B 端场景收商业化门票。",
+          "url": "https://m.huxiu.com/article/4895296.html?type=text"
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "宇树科技 Unitree",
+      "product": "G1 / H2 / R1",
+      "c1": "人形科研教育 73.6%、行业应用 9.01%（2025前三季招股书）；非科研仅 26.4%",
+      "c2": "出货规模大（2025人形>5,500台），但多为平台销售，客户现场产线稼动/接管数据少",
+      "c3": "价格最透明且低：R1 $4,900、G1 $13,500，硬件毛利高（人形毛利率超60%），低价靠科研配置与规模",
+      "c4": "运动控制/小脑能力顶尖；具身大脑 UnifoLM 双线推进，真机复杂长程泛化非最强项",
+      "tag": "科研出货王 · 硬件成本杀手",
+      "level": "yellow",
+      "url": "https://i.ifeng.com/c/8uXk1dvDNMh"
+    },
+    {
+      "name": "Figure AI",
+      "product": "Figure 03 / Helix",
+      "c1": "BMW + Catalyst Brands 外部锚点客户真实存在，但 F.03 前期350+台多流向内部研发与场景开发，未披露复购占比",
+      "c2": "实绩披露最细：F.02 在 BMW ~10–11个月 1,250h、9万+零件、3万辆车；F.03 已回厂做 sequencing",
+      "c3": "工业机型未公开售价；BotQ 节拍 1台/小时、累计下线350+台，规模制造降本在路上",
+      "c4": "自研 Helix VLA，端侧推理、不依赖云端；演示覆盖物流与家庭任务，跨厂零样本指标未公开",
+      "tag": "工业试点证据链最完整",
+      "level": "yellow",
+      "url": "https://hokai.io/hub/companies/figure-ai"
+    },
+    {
+      "name": "Tesla Optimus",
+      "product": "Optimus V3 / Gen3",
+      "c1": "暂无公开对外销售与经审计外部交付量，产能主要规划自用（Fremont 早期爬坡 Early Ramp）",
+      "c2": "内部工厂作业以内部视频为主，缺乏外部客户可核查的接管率与稼动数据",
+      "c3": "马斯克目标长周期百万台规模压成本，短期外售定价与回本周期均未验证",
+      "c4": "复用 FSD 视觉与 AI5 芯片路线，端到端潜力大，但公开通用操作基准证据弱于 Figure",
+      "tag": "最大产能期权 · 兑现待考",
+      "level": "red",
+      "url": "https://www.university-365.com/post/humanoid-reality-check-2026"
+    },
+    {
+      "name": "优必选 UBTech",
+      "product": "Walker S 系列",
+      "c1": "车厂实训订单多（比亚迪/吉利/蔚来等供应链合作），需区分框架协议与确认收入",
+      "c2": "进入多家车企工厂实训搬运/分拣/质检，公开批量连续运转数据有限",
+      "c3": "B 端项目制报价，单机成本与后续运维服务包费用高，回本周期偏长",
+      "c4": "聚焦车厂特定工位优化（BrainNet/群脑网络），限定工位可用、跨行业泛化弱",
+      "tag": "车厂实训先锋 · 订单转收入待验",
+      "level": "red",
+      "url": "https://www.sina.cn/news/detail/5315858509596877.html"
+    },
+    {
+      "name": "智元机器人 AgiBot",
+      "product": "远征 A 系列",
+      "c1": "国内出货量领先梯队（与宇树合计占国内主要份额），推进龙旗等代工/工业场景落地直播",
+      "c2": "工厂直播展示产线作业，常态无接管连续班次与故障数据披露有限",
+      "c3": "本体硬件自研率高，目标工业级性价比；按台批量订单价格随配置浮动",
+      "c4": "开源/自研具身模型（GO-1 等）+ 大规模真机数据采集工厂，泛化数据规模国内领先",
+      "tag": "国内量产与数据双轮派",
+      "level": "yellow",
+      "url": "https://www.caixinglobal.com/2026-06-10/china-targets-10000-humanoid-robots-in-commercial-use-by-end-2026-102452656.html"
+    },
+    {
+      "name": "Agility Robotics",
+      "product": "Digit",
+      "c1": "专注物流仓储，不靠科研教育卖钱；与 GXO 等物流客户有商业运营合作",
+      "c2": "在 GXO 仓库承担周转箱搬运等单一闭环任务，场景窄但商业闭环清晰",
+      "c3": "按物流工位替代算账，窄任务 ROI 模型优于通用人形",
+      "c4": "刻意收窄泛化半径换可靠性：先把 warehouse tote moving 做到极致",
+      "tag": "窄场景商业闭环代表",
+      "level": "green",
+      "url": "https://www.ethbuilds.dev/research/r/physical-ai/2026-08-03-physical-ai-model-to-matter"
+    },
+    {
+      "name": "1X Technologies",
+      "product": "NEO（家庭人形）",
+      "c1": "家庭预订与订阅模式（$20,000 买断或 $499/月），试水 C 端付费意愿",
+      "c2": "家庭复杂任务依赖 Expert Mode 远程人类专家接管，隐私与接管占比是核心争议",
+      "c3": "$499/月若按每月160h折算仅约 $3.1/h，但前提是接管人力被极度摊薄——直接暴露本面板 i2×i3 联动",
+      "c4": "Redwood AI 家务模型迭代快，家庭开放环境仍需大量人类远程示范",
+      "tag": "家庭场景探路者 · 接管换泛化",
+      "level": "red",
+      "url": "https://whichbot.net/guides/humanoid-robot-price"
+    }
+  ],
+  "pending": [
+    {
+      "title": "Figure 400台机器人练洗碗 真机数据成本谁承担",
+      "summary": "Figure 400台机器人练洗碗 真机数据成本谁承担",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkd19LajJnLXpaSWgtUVlGY2hRQ213bWwtRlNHLTJUbnNGRlhxMkhxV2F0QjQ1cEJzTzY2NGtzNF9BMjl1TjdKdUJVUDBSVnNOOFlEb3ViVlBLOTEwZ2NTTQ?oc=5",
+      "date": "2026-12-24 11:43",
+      "source": "同花顺财经",
+      "origin": "google_news",
+      "indIds": [
+        "i3"
+      ],
+      "score": 6,
+      "polarity": "neu",
+      "nums": [
+        "400台"
+      ],
+      "key": "22feaa7e3b602dcc",
+      "id": "22feaa7e3b602dcc"
+    },
+    {
+      "title": "金旺达目前人形机器人相关配件的收入占比是多少？粤宏远A回应",
+      "summary": "金旺达目前人形机器人相关配件的收入占比是多少？粤宏远A回应",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPU2JaY19RYUFNRExjMHYwWDBNRkhjaWpKSHhCcVA1M3NPSGlCMG1KMTdCRTJMQ2JYSklVRVJ3YUcyRFUzeFZraTlvR1ZYaHk2MDlNdUpUbXMwREM1bVc1OHNMU1kyREI1NGtPblBaQk9vUDRUbDY1Wmp5LW1oTE9QMlNTVW1VTUZELXk3NA?oc=5",
+      "date": "2026-12-23 21:18",
+      "source": "搜狐网",
+      "origin": "google_news",
+      "indIds": [
+        "i1"
+      ],
+      "score": 5,
+      "polarity": "neu",
+      "nums": [],
+      "key": "37e44404a7f0a6f0",
+      "id": "37e44404a7f0a6f0"
+    },
+    {
+      "title": "优必选的 Thinker-RSI 将人形机器人抓取放置成功率从 6% 提升至 44%",
+      "summary": "优必选的 Thinker-RSI 将人形机器人抓取放置成功率从 6% 提升至 44%",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQUWhXa05WdTk2WmRWdGRfVXdVVVM4bjlpSjk5TXRUSHE1c3RLczhkVHhwalBUdW11RDlLQllvNjBpcFBpRGxIUlVhQ2lCaE5kS2c5N1dGT1RFb0V3Rld5RUJyMXFacEdXTzFqakZSMXBlT1Y1a0xBRUl6SU4tQkFfZmktbWtTdE9DTkg4VW5tTGcyVk1HWXQwREJfZ0FuZXZoU0RBeF9odzRNSm9RMzhqcm5peUV6YTlkQS00YkVyNE9rN0w3TEhDWVJLSWZoVnhkeEgwS183dXU2dw?oc=5",
+      "date": "2026-12-21 10:45",
+      "source": "news.lavx.hu",
+      "origin": "google_news",
+      "indIds": [
+        "i4"
+      ],
+      "score": 6,
+      "polarity": "pos",
+      "nums": [
+        "6%",
+        "44%"
+      ],
+      "key": "70953a2e9636ac19",
+      "id": "70953a2e9636ac19"
+    },
+    {
+      "title": "【图】何小鹏：小鹏人形机器人IRON定价超30万元 利润有望超过汽车业务",
+      "summary": "【图】何小鹏：小鹏人形机器人IRON定价超30万元 利润有望超过汽车业务",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9sTVNFRGRmNzE4QUxwZ3ppVWxDel9RZ0NuY05HRUNYdzFJRktMaE03UkVEbXI4TEplWVlKMlNmTFBLOUZWYnpxcmFocndDZXI5eGpJWkk3QXhwdnpaTkJYZzJR?oc=5",
+      "date": "2026-12-21 16:31",
+      "source": "汽车之家",
+      "origin": "google_news",
+      "indIds": [
+        "i3"
+      ],
+      "score": 5,
+      "polarity": "neu",
+      "nums": [
+        "30万元"
+      ],
+      "key": "804dcb4c518f17c2",
+      "id": "804dcb4c518f17c2"
+    },
+    {
+      "title": "96%的成功率，无法告诉你人形机器人什么？",
+      "summary": "96%的成功率，无法告诉你人形机器人什么？",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1JNGxxdFVVVzNfNjRITzhfVl9Md2c1SWUwLWc4N0l0Z3FYYS1ka2xhbFBZMVFKaXBpNUtrOGpGanF1Rkc2TGgyVUdVbTgtMFVZUGlDUm9iaFZzbU9EeWFaUk5kM1JFZHRkVnZ5VGFLT2h1clBEZDgwZ2p0STk?oc=5",
+      "date": "2026-12-17 16:00",
+      "source": "Unite.AI",
+      "origin": "google_news",
+      "indIds": [
+        "i4"
+      ],
+      "score": 5,
+      "polarity": "neu",
+      "nums": [
+        "96%"
+      ],
+      "key": "badf67cf4d5073c7",
+      "id": "badf67cf4d5073c7"
+    },
+    {
+      "title": "What a 96% Success Rate Doesn’t Tell You About Humanoid Robots",
+      "summary": "What a 96% Success Rate Doesn’t Tell You About Humanoid Robots",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16aEVvb1dQMmFkTV9DQXdfMFNrNThJdl9mSVZHS2lDSExsdnJubW9mVTNlNS1SY0NvMlZVbDlseWhWMUJXelUwaEN5V3MtSFlxMHBoSDJzZERLay1pOVNXT0RRMVVhNkhDT21DMVBXV2l6dUNm?oc=5",
+      "date": "2026-12-17 16:00",
+      "source": "Unite.AI",
+      "origin": "google_news",
+      "indIds": [
+        "i4"
+      ],
+      "score": 5,
+      "polarity": "neu",
+      "nums": [
+        "96%"
+      ],
+      "key": "fac734b2aa1c177e",
+      "id": "fac734b2aa1c177e"
+    },
+    {
+      "title": "小鹏人形机器人定价超30万元：何小鹏想让机器人比汽车更赚钱",
+      "summary": "小鹏人形机器人定价超30万元：何小鹏想让机器人比汽车更赚钱",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBIeU1xNGNPWmpnSmRPSW45aV9QMG14a0NQRGZvYXpKeENvRWRHd092SEFDSURXR0hNOXBuQ0JLc05mM25ZT2JjTW9HbTUwSXJmNXYtbHU4WEVCcmVFSkxlUQ?oc=5",
+      "date": "2026-12-14 16:00",
+      "source": "ThePaper.cn",
+      "origin": "google_news",
+      "indIds": [
+        "i3"
+      ],
+      "score": 5,
+      "polarity": "neu",
+      "nums": [
+        "30万元"
+      ],
+      "key": "f17b2e24052da0d7",
+      "id": "f17b2e24052da0d7"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-28",
+      "i1": 24,
+      "i2": 20,
+      "i3": 28,
+      "i4": 30,
+      "avg": 25.5,
+      "min": 20,
+      "note": "建档基线"
+    }
+  ],
+  "seen_keys": [
+    "fac734b2aa1c177e",
+    "eba4f13212854b5d",
+    "d99907a5b1cf4786",
+    "f17b2e24052da0d7",
+    "2edddbbca06ff135",
+    "badf67cf4d5073c7",
+    "22feaa7e3b602dcc",
+    "170eb91548df2837",
+    "70953a2e9636ac19",
+    "abbb32a527722cb3",
+    "54317d04a6526526",
+    "37e44404a7f0a6f0",
+    "804dcb4c518f17c2"
+  ],
+  "run_log": [
+    {
+      "time": "2026-12-28 09:03:26",
+      "new_count": 7,
+      "high_count": 0,
+      "deployed": false,
+      "feishu": "本机弹窗已发 / 飞书未配置(跳过)"
+    }
+  ],
+  "last_notified_scores": {
+    "i1": 24,
+    "i2": 20,
+    "i3": 28,
+    "i4": 30
+  },
+  "status": {
+    "last_check": "2026-12-28 09:04:53",
+    "next_check": "周一 / 周四 09:17",
+    "last_deploy": "2026-12-28 09:03 失败: GitHub API GET /repos/amiya866/physical-ai-panel/git/ref/hea",
+    "last_feishu": "2026-12-28 09:04 无更新未推送（上次状态保留见日志）",
+    "last_new_count": 0
+  }
+}
