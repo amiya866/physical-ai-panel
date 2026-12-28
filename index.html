@@ -34,7 +34,7 @@
   .st-box .v{font-weight:600;font-size:13px;margin-top:2px}
   .hero{display:grid;grid-template-columns:360px 1fr;gap:20px;background:linear-gradient(135deg,#172238,#121a2b);border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:24px}
   .gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .band-pill{padding:4px 14px;border-radius:999px;background:rgba(231,179,76,.14);color:var(--accent);border:1px solid rgba(231,179,76,.35);font-weight:600;font-size:13px;margin-top:-6px}
+  .band-pill{padding:4px 14px;border-radius:999px;background:rgba(231,179,76,.14);color:var(--accent);border:1px solid rgba(231,179,76,.35);font-weight:600;font-size:13px;margin-top:4px}
   .hero-right h2{margin:0 0 8px;font-size:20px}
   .hero-right p{color:#c3cde2;margin:6px 0}
   .mini-bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -249,7 +249,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="data.js?v=20261228090658"></script>
+<script src="data.js?v=20261228090812"></script>
 <script>
 const D = window.PA_DATA;
 const LS_KEY = "pa_panel_local_v1";
@@ -511,7 +511,9 @@ function renderCalc(){
     <div class="out-grid">
       <div class="out-box"><div class="k">机器人综合成本（元/有效工时）</div><div class="v" style="color:${verdictColor}">${robotCost.toFixed(1)}</div><div class="s">固定摊销 ${fixedPerEff.toFixed(1)} + 接管人力 ${opPerEff.toFixed(1)}</div></div>
       <div class="out-box"><div class="k">人类蓝领对标时薪（元/h）</div><div class="v">${labor.toFixed(1)}</div><div class="s">年有效产出工时：${Math.round(effHours).toLocaleString()} h（名义排班 ${Math.round(schedHours).toLocaleString()} h）</div></div>
-      <div class="out-box"><div class="k">交叉点最高整机价（当前其余参数不变）</div><div class="v">${maxPriceRaw>0 ? (maxPriceRaw/10000).toFixed(2)+" 万元" : "不可达"}</div><div class="s">${labor<=opPerEff ? "接管人力摊算已超蓝领时薪，整机白送也亏" : ("当前为 "+calcCfg.price_wan+" 万元")}</div></div>
+      ${calcCfg.rent_mode
+        ? `<div class="out-box"><div class="k">交叉点月租上限（当前其余参数不变）</div><div class="v">${maxPriceRaw>0 ? Math.round(maxPriceRaw/12).toLocaleString()+" 元/月" : "不可达"}</div><div class="s">${labor<=opPerEff ? "接管人力摊算已超蓝领时薪，免租金也亏" : ("当前月租 "+calcCfg.rent_month.toLocaleString()+" 元")}</div></div>`
+        : `<div class="out-box"><div class="k">交叉点最高整机价（当前其余参数不变）</div><div class="v">${maxPriceRaw>0 ? (maxPriceRaw/10000).toFixed(2)+" 万元" : "不可达"}</div><div class="s">${labor<=opPerEff ? "接管人力摊算已超蓝领时薪，整机白送也亏" : ("当前为 "+calcCfg.price_wan+" 万元")}</div></div>`}
       <div class="out-box"><div class="k">交叉点所需最低有效稼动率（不含良率折损口径）</div><div class="v">${minUtilRaw<=1 ? (minUtilRaw*100).toFixed(0)+"%" : ">100% 不可达"}</div><div class="s">当前设定有效稼动率 ${calcCfg.util_pct}% ｜ ${payback!==null ? "静态回收期约 "+payback.toFixed(1)+" 年" : "静态回收期：不可算（无正向年节省）"}</div></div>
     </div>
     <div class="cmp-bar"><div class="lbl"><span>机器人综合时成本</span><b>${robotCost.toFixed(1)} 元/h</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, robotCost/Math.max(robotCost,labor,1)*100)}%;background:${verdictColor}"></div></div></div>
