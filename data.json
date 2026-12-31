@@ -3,7 +3,7 @@
     "title": "物理 AI 主流化验证面板",
     "subtitle": "四个硬指标跟踪：收入成色 · 接管与稼动 · 工时成本交叉点 · 泛化半径",
     "created_at": "2026-12-28",
-    "asof": "2026-12-28 09:17",
+    "asof": "2026-12-31 09:17",
     "schedule_desc": "每周一、周四 09:17 自动巡检（Windows 任务 PhysicalAIPanelUpdate）",
     "remind_rule": "出现高价值新证据或指标评分/灯号变化时：本机弹窗(45s自动关)+提醒存档；配置飞书/Bark文件后自动同步远程推送；无更新不打扰",
     "online_url": "https://amiya866.github.io/physical-ai-panel/",
@@ -386,6 +386,24 @@
   ],
   "pending": [
     {
+      "title": "全球首个！中国消费级人形机器人量产再突破：元点M1累计交付5000台",
+      "summary": "全球首个！中国消费级人形机器人量产再突破：元点M1累计交付5000台",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhM2dGN3I0ZWF2dWJPdk9Malh3Rlp4MEh0bndRZGRKZm4xbnBtMFhDcmNlSEVRMWpYX2FsU1NTcFJ6LUdJaTA0b05TaXRiclNjSkRHN0wwemg?oc=5",
+      "date": "2026-12-30 00:05",
+      "source": "驱动之家",
+      "origin": "google_news",
+      "indIds": [
+        "i1"
+      ],
+      "score": 5,
+      "polarity": "pos",
+      "nums": [
+        "5000台"
+      ],
+      "key": "a86171395c07b58c",
+      "id": "a86171395c07b58c"
+    },
+    {
       "title": "Figure 400台机器人练洗碗 真机数据成本谁承担",
       "summary": "Figure 400台机器人练洗碗 真机数据成本谁承担",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBkd19LajJnLXpaSWgtUVlGY2hRQ213bWwtRlNHLTJUbnNGRlhxMkhxV2F0QjQ1cEJzTzY2NGtzNF9BMjl1TjdKdUJVUDBSVnNOOFlEb3ViVlBLOTEwZ2NTTQ?oc=5",
@@ -524,21 +542,29 @@
     }
   ],
   "seen_keys": [
-    "abbb32a527722cb3",
-    "170eb91548df2837",
     "badf67cf4d5073c7",
-    "70953a2e9636ac19",
-    "fac734b2aa1c177e",
-    "804dcb4c518f17c2",
     "f17b2e24052da0d7",
     "2edddbbca06ff135",
+    "37e44404a7f0a6f0",
+    "a86171395c07b58c",
+    "170eb91548df2837",
+    "70953a2e9636ac19",
     "eba4f13212854b5d",
+    "abbb32a527722cb3",
+    "fac734b2aa1c177e",
     "54317d04a6526526",
-    "d99907a5b1cf4786",
     "22feaa7e3b602dcc",
-    "37e44404a7f0a6f0"
+    "804dcb4c518f17c2",
+    "d99907a5b1cf4786"
   ],
   "run_log": [
+    {
+      "time": "2026-12-28 09:17:38",
+      "new_count": 0,
+      "high_count": 0,
+      "deployed": true,
+      "feishu": "未触发"
+    },
     {
       "time": "2026-12-28 09:06:58",
       "new_count": 0,
@@ -568,10 +594,10 @@
     "i4": 30
   },
   "status": {
-    "last_check": "2026-12-28 09:17:38",
+    "last_check": "2026-12-31 09:17:48",
     "next_check": "周一 / 周四 09:17",
-    "last_deploy": "2026-12-28 09:06 commit 4038503d18 成功",
-    "last_feishu": "12-28 09:17 无更新未推送",
-    "last_new_count": 0
+    "last_deploy": "2026-12-28 09:17 commit e9793c21f8 成功",
+    "last_feishu": "12-31 09:17 无更新未推送",
+    "last_new_count": 1
   }
 }
